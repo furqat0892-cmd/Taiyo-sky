@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Membrana hisobchisi</title>
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.presets .flg{font-size:30px;line-height:1;width:44px;text-align:center;font-weight:400}
+</style>
 <style>
 /* Layout: sticky header with live totals, one section per bottom tab, 3D stage in its own tab.
    Palette: steel-blue greys with a deep teal accent; green/amber/red are semantic only. */
@@ -417,6 +418,8 @@ button{-webkit-tap-highlight-color:transparent}
 <section id="tab-proj">
   <h2>Loyiha</h2>
   <div class="hint">Tayyor namunadan boshlang yoki o'zingizning o'lchamlaringizni kiriting.</div>
+  <h3>Shakl namunalari</h3>
+  <div class="hint">Faqat shaklni qo'yadi, joy va material o'zgarmaydi.</div>
   <div class="seg presets" id="presets">
     <button type="button" data-preset="stad"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-stad"/></svg><span>Namuna: stadion tomi</span></button>
     <button type="button" data-preset="hypar"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-hypar"/></svg><span>Namuna: pavilyon</span></button>
@@ -425,13 +428,14 @@ button{-webkit-tap-highlight-color:transparent}
     <button type="button" data-preset="free"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-free"/></svg><span>Namuna: murakkab tom</span></button>
   </div>
 
-  <h3>Hududiy namunalar</h3>
+  <h3>Mamlakat loyihalari</h3>
+  <div class="hint">Tayyor loyiha: shakl, mamlakat iqlimi va material birga.</div>
   <div class="seg presets" id="presets2">
-    <button type="button" data-p2="sa_tree"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-umb"/></svg><span>Saudiya: daraxtsimon soyabon</span></button>
-    <button type="button" data-p2="sa_sidra"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-free"/></svg><span>Saudiya: daraxt-barg (Sidra)</span></button>
-    <button type="button" data-p2="sa_stad"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-stad"/></svg><span>Saudiya: stadion</span></button>
-    <button type="button" data-p2="jp_arch"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-arch"/></svg><span>Yaponiya: sport zali</span></button>
-    <button type="button" data-p2="uz_hypar"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-hypar"/></svg><span>O'zbekiston: pavilyon</span></button>
+    <button type="button" data-p2="sa_tree"><b class="flg" aria-hidden="true">🇸🇦</b><span>Saudiya: soyabon</span></button>
+    <button type="button" data-p2="sa_sidra"><b class="flg" aria-hidden="true">🇸🇦</b><span>Saudiya: daraxt-barg (Sidra)</span></button>
+    <button type="button" data-p2="sa_stad"><b class="flg" aria-hidden="true">🇸🇦</b><span>Saudiya: stadion</span></button>
+    <button type="button" data-p2="jp_arch"><b class="flg" aria-hidden="true">🇯🇵</b><span>Yaponiya: sport zali</span></button>
+    <button type="button" data-p2="uz_hypar"><b class="flg" aria-hidden="true">🇺🇿</b><span>O'zbekiston: pavilyon</span></button>
   </div>
 
   <h3>Konstruksiya shakli</h3>
@@ -608,7 +612,7 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="card cardx" id="rl-box">
   <h3>Realistik ko'rinish</h3>
   <label class="chk2"><input type="checkbox" id="rl-on" checked> Realistik rejim (osmon, soya, material)</label>
-  <div class="seg" id="rl-light"><button type="button" data-l="kino">Kino</button><button type="button" data-l="model">Maket</button><button type="button" data-l="day">Kunduz</button><button type="button" data-l="gold">Quyosh botishi</button><button type="button" data-l="night">Kechasi</button></div>
+  <div class="seg" id="rl-light"><button type="button" data-l="kino">Kino</button><button type="button" data-l="model">Maket</button><button type="button" data-l="day">Kunduz</button><button type="button" data-l="gold">Quyosh botishi</button><button type="button" data-l="ren">Render</button><button type="button" data-l="night">Kechasi</button></div>
   <div class="hint" style="margin:8px 0 4px">Tasvir sifati</div>
   <div class="seg" id="rl-q"><button type="button" data-q="low">Oddiy</button><button type="button" data-q="high">Yuqori</button><button type="button" data-q="cine">Ultra</button></div>
   <label class="chk2"><input type="checkbox" id="rl-ent" checked> Daraxt va odamlar</label>

@@ -115,3 +115,9 @@ Erkin shakl bo'limiga uchta yangi blok qo'shildi (yangi fayl: `v9.js`).
 - **Bichim qo'shimchalari** (erkin shakldan tashqari barcha shakllar): chok zaxirasi (mm), panel raqami va o'lchami, ip yo'nalishi strelkasi, mato rulonida joylashtirish (rulon uzunligi, mato sarfi, chiqindi %, rulonlar soni, material narxi). SVG va DXF (CUT / SEW / LABEL qatlamlari) eksport.
 - **Optimallashtirish**: balandlik (Hr, Hb) bo'yicha 35 gacha variant tez hisoblanadi (narx, zaxira η, maydon), rangli xarita; eng yaxshi 3 tasi uchun to'liq yuklama tahlili; eng yaxshisi uchun oldindan taranglik tanlanadi. Maqsad: eng arzon / eng ishonchli / muvozanat. "Qo'llash" tugmasi natijani loyihaga o'tkazadi.
 - Taxminiy, konsept darajasida. Yuklama tahlili yaqinlashmasa (masalan erkin chekkali arka), dastur buni aytadi.
+
+## v10.2
+- 3D oynada yangi **Render** yorug'lik rejimi: quyosh botishi osmoni, suv oynasi va membrananing suvdagi aksi (stencil), markaziy tosh orol, ko'prik yo'llari, chiroqlar (yaltirash bilan), odamlar va palmalar. Tanlanganda sifat "cine" ga va kamera mos burchakka o'tadi. Stadion shaklida suv chizilmaydi.
+
+## v10.3
+- "Loyiha" bo'limidagi namunalar menyusi tartibga solindi: "Shakl namunalari" (faqat shakl) va "Mamlakat loyihalari" (shakl + iqlim + material), mamlakatlar bayroq belgisi bilan. 3 tilda.

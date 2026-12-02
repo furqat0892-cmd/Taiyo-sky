@@ -577,6 +577,7 @@ const LIGHT={
   model:{top:"#7E8794",hor:"#C9C2B6",gnd:"#8E8070",hs:"#DCE3EE",hg:"#A89A86",sunC:"#FFF4E0",sun:1.0,hemi:0.42,fog:null,exp:0.82,alt:0.95,az:0.75,emis:0.12,lamp:0.25,night:false,maket:true},
   day:{top:"#2461C0",hor:"#B9D5F1",gnd:"#8A9A9E",hs:"#C7D8EC",hg:"#9C9484",sunC:"#FFF0D2",sun:1.35,hemi:0.5,fog:"#C4DBF2",exp:0.92,lamp:0.5,alt:null,emis:0.22,night:false},
   gold:{top:"#27457F",hor:"#F6B07C",gnd:"#6F6A66",hs:"#E9BE9B",hg:"#7A6A5E",sunC:"#FFB46E",sun:1.4,hemi:0.4,lamp:0.6,fog:"#F2B88A",exp:1.05,alt:0.2,az:4.4,emis:0.3,night:false},
+  ren:{top:"#233F7A",hor:"#FF9A5A",gnd:"#5E5148",hs:"#F0B48C",hg:"#6E5A4C",sunC:"#FF9F57",sun:1.7,hemi:0.36,lamp:1.1,fog:"#E8A57A",exp:1.12,alt:0.13,az:4.25,emis:0.62,night:false,cine:true,ren:true},
   night:{top:"#030816",hor:"#16285A",gnd:"#10162A",hs:"#2A3C78",hg:"#141A30",sunC:"#8FA8E8",sun:0.28,hemi:0.22,lamp:0,fog:"#101C3E",exp:1.15,alt:0.7,az:2.2,emis:0.95,night:true}
 };
 function sunVec(P,th){
@@ -718,6 +719,52 @@ function floods(grp,S,m,P){
   [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(a=>{const x=a[0]*S.L/2*1.3,z=a[1]*S.W/2*1.3,p=new TH.Mesh(new TH.CylinderGeometry(h*0.012,h*0.02,h,8),mat);p.position.set(x,h/2,z);p.castShadow=true;grp.add(p);
     const hd=new TH.Mesh(new TH.BoxGeometry(h*0.16,h*0.1,h*0.04),hm);hd.position.set(x,h,z);hd.lookAt(0,h*0.4,0);grp.add(hd);});
 }
+
+/* ---------- Render rejimi: suv oynasi, tosh maydon, chiroqlar ---------- */
+function renderExtras(grp,S,m,P,r){
+  const rw=m*0.78,y0=Math.max(0.03,m*0.0012);
+  /* suv: sayqallangan to'q yuza, osmon aksini beradi */
+  const wt=new TH.Mesh(new TH.CircleGeometry(rw,96),new TH.MeshStandardMaterial({color:0x04202F,roughness:0.03,metalness:0.7,envMapIntensity:2.0,transparent:true,opacity:0.42,depthWrite:false}));
+  wt.rotation.x=-Math.PI/2;wt.position.y=y0*3;lay(wt,3);wt.name="water";wt.renderOrder=2.5;grp.add(wt);
+  const mk=new TH.Mesh(new TH.CircleGeometry(rw,96),new TH.MeshBasicMaterial({colorWrite:false,depthWrite:false}));
+  Object.assign(mk.material,{stencilWrite:true,stencilFunc:TH.AlwaysStencilFunc,stencilRef:1,stencilZPass:TH.ReplaceStencilOp});
+  lay(mk,4);mk.rotation.x=-Math.PI/2;mk.position.y=y0*3+0.001;mk.renderOrder=1;grp.add(mk);grp.userData.wy=y0*3;
+  /* suv chetidagi tosh hoshiya */
+  const rim=new TH.Mesh(new TH.RingGeometry(rw,rw*1.045,96),new TH.MeshStandardMaterial({color:0xE9DCC3,roughness:0.7}));
+  rim.rotation.x=-Math.PI/2;rim.position.y=y0*4;lay(rim,4);rim.receiveShadow=true;grp.add(rim);
+  /* markaziy orol: poydevor atrofida tosh maydon */
+  const ir=Math.max(S.L,S.W)*0.17,isl=new TH.Mesh(new TH.CylinderGeometry(ir,ir*1.04,m*0.012,64),new TH.MeshStandardMaterial({color:0xD8C8A6,roughness:0.75}));
+  isl.position.y=y0*4+m*0.006;isl.receiveShadow=true;isl.castShadow=true;grp.add(isl);
+  /* ko'prik yo'llari (4 ta) */
+  const bm=new TH.MeshStandardMaterial({color:0xE2D4B8,roughness:0.7});
+  for(let i=0;i<4;i++){const b=new TH.Mesh(new TH.BoxGeometry(rw-ir,m*0.008,m*0.035),bm);const a=i*Math.PI/2+Math.PI/4;
+    b.position.set(Math.cos(a)*(rw+ir)/2,y0*4+m*0.004,Math.sin(a)*(rw+ir)/2);b.rotation.y=-a;b.receiveShadow=true;grp.add(b);}
+  /* chiroqlar: suv atrofida yonib turuvchi sharlar */
+  const lm=new TH.MeshBasicMaterial({color:0xFFD08A,toneMapped:false});
+  const N=36;for(let i=0;i<N;i++){const a=i/N*Math.PI*2,x=Math.cos(a)*rw*1.02,z=Math.sin(a)*rw*1.02;
+    const pole=new TH.Mesh(new TH.CylinderGeometry(m*0.0016,m*0.0016,m*0.022,6),new TH.MeshStandardMaterial({color:0x444444}));pole.position.set(x,m*0.011,z);grp.add(pole);
+    const bulb=new TH.Mesh(new TH.SphereGeometry(m*0.0042,10,8),lm);bulb.position.set(x,m*0.024,z);grp.add(bulb);}
+  /* orol atrofiga yoritilgan halqa */
+  const gl=new TH.Mesh(new TH.TorusGeometry(ir*1.02,m*0.0022,6,96),lm);gl.rotation.x=Math.PI/2;gl.position.y=y0*4+m*0.013;grp.add(gl);
+
+  /* chiroq nuri (yaltirash) va suvdagi aksi */
+  const gt=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,225,170,1)");g.addColorStop(0.25,"rgba(255,190,110,.55)");g.addColorStop(1,"rgba(255,170,80,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new TH.CanvasTexture(c);})();
+  const gmt=new TH.SpriteMaterial({map:gt,blending:TH.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false,opacity:0.9});
+  const gmt2=gmt.clone();Object.assign(gmt2,{depthTest:false,stencilWrite:true,stencilFunc:TH.EqualStencilFunc,stencilRef:1,stencilZPass:TH.KeepStencilOp});
+  grp.children.slice().forEach(o=>{if(o.isMesh&&o.material===lm){
+    const sp=new TH.Sprite(gmt);sp.scale.set(m*0.05,m*0.05,1);sp.position.copy(o.position);sp.renderOrder=6;grp.add(sp);
+    const sp2=new TH.Sprite(gmt2);sp2.scale.set(m*0.04,m*0.075,1);sp2.position.set(o.position.x,2*(y0*3)-o.position.y,o.position.z);sp2.renderOrder=6;grp.add(sp2);}});
+  /* odamlar va qo'shimcha palmalar */
+  const M=grp.userData.mats;
+  if(M){
+    for(let i=0;i<22;i++){const a=r()*6.283,onB=i%2===0;let x,z;
+      if(onB){const k=Math.floor(r()*4)*Math.PI/2+Math.PI/4,d=ir*1.15+r()*(rw-ir*1.3);x=Math.cos(k)*d+(r()-0.5)*m*0.01;z=Math.sin(k)*d+(r()-0.5)*m*0.01;}
+      else{const d=ir*(0.25+r()*0.7);x=Math.cos(a)*d;z=Math.sin(a)*d;}
+      const p=person(r,M);p.position.set(x,y0*4+(onB?m*0.008:m*0.012),z);p.rotation.y=r()*6;grp.add(p);}
+    for(let i=0;i<20;i++){const a=i/20*Math.PI*2+r()*0.15,d=rw*(1.10+r()*0.22);
+      const t=tree(S.region,r,M);t.position.set(Math.cos(a)*d,0,Math.sin(a)*d);t.rotation.y=r()*6;grp.add(t);}
+  }
+}
 function buildEnv(S,g,P,sv){
   if(P.maket)return buildMaket(S,g,P,sv);
   const grp=new TH.Group(),m=Math.max(S.L,S.W),R=m*7,r=rng(S.L*13+S.W*7+17);
@@ -734,6 +781,7 @@ function buildEnv(S,g,P,sv){
       leaf1:new TH.MeshStandardMaterial({color:0x5B8F4A,roughness:1}),leaf2:new TH.MeshStandardMaterial({color:0x46793C,roughness:1}),sakura:new TH.MeshStandardMaterial({color:0xF0B7C7,roughness:1}),
       pants:new TH.MeshStandardMaterial({color:0x2c3548,roughness:0.9}),skin:new TH.MeshStandardMaterial({color:0xd7a37f,roughness:0.8}),
       shirt:[0xd9602f,0x2f6fd9,0xf2f2f2,0x3a9a6a,0xe0b13a,0x8a3fa8].map(c=>new TH.MeshStandardMaterial({color:c,roughness:0.85}))};
+    grp.userData.mats=mats;
     const kind=S.region,ex=S.L/2*1.28,ez=S.W/2*1.28,N=Math.round(clamp(14+m*0.25,16,34));
     for(let i=0;i<N*3&&grp.userData.nt!==N;i++){const a=r()*6.283,d=1.2+r()*1.1,x=Math.cos(a)*ex*d,z=Math.sin(a)*ez*d;
       if(Math.pow(x/(S.L/2*1.12),2)+Math.pow(z/(S.W/2*1.12),2)<1)continue;
@@ -742,6 +790,7 @@ function buildEnv(S,g,P,sv){
     for(let i=0;i<np;i++){const x=(r()-0.5)*S.L*0.9,z=(r()-0.5)*S.W*0.9,p=person(r,mats);p.position.set(x,0,z);p.rotation.y=r()*6;grp.add(p);}
     if(S.shape==="stad"){for(let i=0;i<14;i++){const a=r()*6.283,rr=1.18+r()*0.1,p=person(r,mats);p.position.set(Math.cos(a)*S.L/2*rr,0,Math.sin(a)*S.W/2*rr);grp.add(p);}}
   }
+  if(P.ren&&S.shape!=="stad")try{renderExtras(grp,S,m,P,r);}catch(e){console.error(e);}
   grp.traverse(o=>{if(o.isMesh&&!o.material.map&&o!==gm&&o!==pl){o.castShadow=o.castShadow||false;}});
   return grp;
 }
@@ -770,6 +819,7 @@ function restoreOff(){
   r.shadowMap.needsUpdate=true;
   applyFX();
 }
+M8.dbg=()=>({env:envGrp,T3:T3});
 window.MH3_init=(t3,three)=>{T3=t3;TH=three;try{setup();}catch(e){console.error(e);}};
 window.MH3_post=(t3,P5,g,T,S,three)=>{
   T3=t3;TH=three;if(!H)setup();if(!H)return;
@@ -800,10 +850,10 @@ window.MH3_post=(t3,P5,g,T,S,three)=>{
     case "membrane":{
       const old=o.material,geo=o.geometry;
       if(!geo.attributes.uv){const p=geo.attributes.position,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){uv[i*2]=p.getX(i);uv[i*2+1]=p.getZ(i);}geo.setAttribute("uv",new TH.BufferAttribute(uv,2));}
-      const et=S.mtype==="ETFE",col=hex(st.mc!=="auto"?st.mc:T.color);if(P.maket)col.lerp(hex("#FFFFFF"),0.65);
+      const et=S.mtype==="ETFE",col=hex(st.mc!=="auto"?st.mc:T.color);if(P.maket)col.lerp(hex("#FFFFFF"),0.65);if(P.ren)col.lerp(hex("#FFD9B0"),0.35);
       o.material=new TH.MeshPhysicalMaterial({clearcoat:et?1:0.12,clearcoatRoughness:et?0.08:0.45,color:col,map:tex,bumpMap:tex,bumpScale:0.6,side:TH.DoubleSide,transparent:true,opacity:st.mo!=null?st.mo/100:(et?Math.min(old.opacity,0.55):Math.min(0.96,old.opacity)),
-        roughness:st.mg!=null?(0.95-st.mg*0.0085):(et?0.12:0.62),metalness:0,emissive:P.night?hex("#FFD9A0"):col.clone(),emissiveIntensity:P.night?0.55:P.emis*0.5,envMapIntensity:et?1.4:0.5});
-      old.dispose();o.castShadow=true;o.receiveShadow=false;break;}
+        roughness:st.mg!=null?(0.95-st.mg*0.0085):(et?0.12:0.62),metalness:0,emissive:P.night?hex("#FFD9A0"):col.clone(),emissiveIntensity:P.night?0.55:P.emis*(P.ren?0.85:0.5),envMapIntensity:et?1.4:0.5});
+      old.dispose();o.renderOrder=P.ren?3:0;o.castShadow=true;o.receiveShadow=false;break;}
     case "cable":{
       o.visible=false;const pts=o.geometry.getAttribute("position"),arr=[];for(let i=0;i<pts.count;i++)arr.push(new TH.Vector3(pts.getX(i),pts.getY(i),pts.getZ(i)));
       if(arr.length>3){const cu=new TH.CatmullRomCurve3(arr,false,"catmullrom",0.2),rad=clamp(m*0.0032,0.04,0.2);
@@ -818,6 +868,11 @@ window.MH3_post=(t3,P5,g,T,S,three)=>{
   /* kechasi: ichki chiroqlar */
   if(P.night&&P5.mem>0){const lt=[[0,0],[S.L*0.25,0],[-S.L*0.25,0]];lt.forEach(a=>{const pl=new TH.PointLight(0xFFD9A0,1.4,m*1.3,1.5);pl.position.set(a[0],Math.max(2,g.maxY*0.45),a[1]);pl.name="lamp";G.add(pl);});}
   if(P.lamp&&P5.mem>0){const pl=new TH.PointLight(0xFFE6C0,P.lamp,m*1.2,1.5);pl.position.set(0,Math.max(2,g.maxY*0.5),0);pl.name="lamp";G.add(pl);}
+  /* suvdagi aks: inshootning teskari nusxasi */
+  if(envGrp){envGrp.children.filter(o=>o.name==="mirror").forEach(o=>{envGrp.remove(o);if(o.material)o.material.dispose();});
+    if(P.ren&&envGrp.userData.wy!=null){const wy=envGrp.userData.wy;
+      G.children.forEach(o=>{if(!o.isMesh||!o.visible)return;if(o.name!=="membrane"&&o.name!=="mast"&&o.name!=="cablet")return;
+        const c=new TH.Mesh(o.geometry,o.material.clone());Object.assign(c.material,{side:TH.DoubleSide,depthTest:false,depthWrite:false,stencilWrite:true,stencilFunc:TH.EqualStencilFunc,stencilRef:1,stencilZPass:TH.KeepStencilOp});c.renderOrder=2;c.name="mirror";c.scale.set(1,-1,1);c.position.set(o.position.x,2*wy-o.position.y,o.position.z);c.rotation.copy(o.rotation);c.castShadow=false;c.receiveShadow=false;envGrp.add(c);});}}
   T3.renderer.shadowMap.needsUpdate=true;
   lastKey=sunKey();
   if(!window.__mkCam){window.__mkCam=1;setTimeout(P.maket?camM:camK,0);}
@@ -836,14 +891,15 @@ $("#rl-q").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 $("#rl-bars").addEventListener("change",e=>{st.bars=e.target.checked;saveSt();applyFX();});
 $("#rl-on").addEventListener("change",e=>{st.on=e.target.checked;saveSt();ui();redo();});
 $("#rl-ent").addEventListener("change",e=>{st.ent=e.target.checked;saveSt();envKey="";redo();});
-$("#rl-light").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.light=b.dataset.l;st.on=true;saveSt();ui();redo();});
+$("#rl-light").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.light=b.dataset.l;st.on=true;if(st.light==="ren"){st.q="cine";}saveSt();ui();try{applyQ();}catch(x){}redo();if(st.light==="ren")setTimeout(camR,250);});
 function cam(phi,theta,k){
   if(!T3)return;const g=MH.R.g,m=Math.max(MH.S.L,MH.S.W);
   T3.target.set(0,g.maxY*0.3,0);T3.phi=phi;T3.theta=theta;T3.radius=m*k*Math.max(1,0.95/(T3.camera.aspect||1));
   T3.force=true;
 }
 const camK=()=>{cam(1.28,0.62,1.7);if(T3)T3.target.y=Math.max(0,MH.R.g.maxY*0.25);};
-$("#rl-cam").addEventListener("click",()=>{if(st.light==="model")camM();else camK();});
+$("#rl-cam").addEventListener("click",()=>{if(st.light==="model")camM();else if(st.light==="ren")camR();else camK();});
+const camR=()=>{cam(1.36,0.62,1.95);if(T3)T3.target.y=Math.max(0,MH.R.g.maxY*0.38);};
 const camM=()=>{cam(0.95,0.78,MH.S.shape==="stad"?2.45:2.9);if(T3)T3.target.y=-Math.max(MH.S.L,MH.S.W)*0.09;};
 $("#rl-eye").addEventListener("click",()=>{if(!T3)return;const m=Math.max(MH.S.L,MH.S.W),g=MH.R.g;
   T3.target.set(0,Math.min(g.maxY*0.55,6),0);T3.phi=1.5;T3.theta=0.9;T3.radius=Math.max(8,m*0.75);T3.force=true;});
