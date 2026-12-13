@@ -1,3 +1,11 @@
+# Membrana hisobchisi (Android) v11.0
+
+**v11 o'zgarishlari (design engineer uchun):**
+- Yangi bo'lim **Detal va montaj**: yuk kombinatsiyalari (ULS/SLS), chok va qisqich (bolt oralig'i) tekshiruvi, tayanch reaksiyalari (ustun, ko'tarilish, poydevor, chekka kabel), tarang berish bosqichlari (cho'zish, domkrat kuchi), suv to'planishi (qiyalik). Hisobotga ham kiradi.
+- Olib tashlandi: xarajat/foyda, risk va Monte-Karlo, solishtirish, iqlim, quyosh, AI yordamchi, valyuta, realistik 3D/video, **5D** (3D bilan bir xil edi).
+- Hisobot endi muhandislik hisoboti (narxsiz).
+- Taxminlar (chok koeffitsienti 0.8, ishqalanish 0.3, chegara qiyalik 10°) bo'limning o'zida o'zgartiriladi. Konsept darajasi; yakuniy hisob uchun FEM va ta'minotchi ma'lumoti kerak.
+
 # Membrana hisobchisi (Android) v5.0
 
 Tillar: O'zbekcha, English, 日本語 (yuqori o'ng burchakdagi UZ / EN / 日本語 tugmalari). Yangi dizayn, 5D ko'rinish.
