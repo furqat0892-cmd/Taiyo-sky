@@ -367,6 +367,7 @@ button{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.dwa{stroke-dashoffset:0}}
 </style>
 <link rel="stylesheet" href="v8.css">
+<link rel="stylesheet" href="v13.css">
 </head>
 <body>
 
@@ -418,18 +419,8 @@ button{-webkit-tap-highlight-color:transparent}
 <section id="tab-proj">
   <h2>Loyiha</h2>
   <div class="hint">Tayyor namunadan boshlang yoki o'zingizning o'lchamlaringizni kiriting.</div>
-  <h3>Shakl namunalari</h3>
-  <div class="hint">Faqat shaklni qo'yadi, joy va material o'zgarmaydi.</div>
-  <div class="seg presets" id="presets">
-    <button type="button" data-preset="stad"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-stad"/></svg><span>Namuna: stadion tomi</span></button>
-    <button type="button" data-preset="hypar"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-hypar"/></svg><span>Namuna: pavilyon</span></button>
-    <button type="button" data-preset="umb"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-umb"/></svg><span>Namuna: daraxtsimon soyabon</span></button>
-    <button type="button" data-preset="cone"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-cone"/></svg><span>Namuna: chodir</span></button>
-    <button type="button" data-preset="free"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-free"/></svg><span>Namuna: murakkab tom</span></button>
-  </div>
-
-  <h3>Mamlakat loyihalari</h3>
-  <div class="hint">Tayyor loyiha: shakl, mamlakat iqlimi va material birga.</div>
+  <h3>1. Tayyor loyiha (ixtiyoriy)</h3>
+  <div class="hint">Shakl, mamlakat iqlimi va material birga qo'yiladi. Tanlangan shakl pastda o'zi belgilanadi.</div>
   <div class="seg presets" id="presets2">
     <button type="button" data-p2="sa_tree"><b class="flg" aria-hidden="true">🇸🇦</b><span>Saudiya: soyabon</span></button>
     <button type="button" data-p2="sa_sidra"><b class="flg" aria-hidden="true">🇸🇦</b><span>Saudiya: daraxt-barg (Sidra)</span></button>
@@ -438,7 +429,10 @@ button{-webkit-tap-highlight-color:transparent}
     <button type="button" data-p2="uz_hypar"><b class="flg" aria-hidden="true">🇺🇿</b><span>O'zbekiston: pavilyon</span></button>
   </div>
 
-  <h3>Konstruksiya shakli</h3>
+  <div class="note" id="proj-sel" hidden></div>
+
+  <h3>2. Konstruksiya shakli</h3>
+  <div class="hint">Shaklni tanlasangiz, uning namuna o'lchamlari qo'yiladi. Keyin o'zgartirasiz.</div>
   <div class="seg shapes" data-seg="shape">
     <button type="button" data-v="hypar"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-hypar"/></svg><span>Pavilyon (egar)</span></button>
     <button type="button" data-v="cone"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-cone"/></svg><span>Chodir (konus)</span></button>
@@ -450,7 +444,7 @@ button{-webkit-tap-highlight-color:transparent}
   </div>
   <div class="hint" id="shape-hint"></div>
 
-  <h3 id="dims-h">O'lchamlar</h3>
+  <h3 id="dims-h">3. O'lchamlar</h3>
   <div class="grid" id="dims"></div>
   <div id="free-ed" hidden>
     <h3>Chegara nuqtalari</h3>
@@ -833,7 +827,7 @@ button{-webkit-tap-highlight-color:transparent}
   <h3>Ko'rinish</h3>
   <div class="seg" id="set-theme"></div>
   <h3>Ilova haqida</h3>
-  <div class="card"><p><b>Membrana hisobchisi</b> v11.0</p><p class="hint">Taxminiy konsept hisob. Yakuniy qaror uchun muhandis hisobi va ta'minotchi taklifi shart.</p></div>
+  <div class="card"><p><b>Membrana hisobchisi</b> v13.0</p><p class="hint">Taxminiy konsept hisob. Yakuniy qaror uchun muhandis hisobi va ta'minotchi taklifi shart.</p></div>
 </section>
 
 <nav class="nav" aria-label="Bo'limlar">
@@ -995,6 +989,16 @@ const PRESETS={
   free:{shape:"free",months:9,mtype:"PVC"}
 };
 
+/* shakl tanlanganda qo'yiladigan namuna o'lchamlari (v13: "Shakl namunalari" va "Konstruksiya shakli" birlashtirildi) */
+const SAMPLES={
+  stad:{L:190,W:150,Hb:22,Hr:14,ri:0.6,months:18},
+  hypar:{L:24,W:18,Hb:4,Hr:6,months:8},
+  umb:{L:16,W:16,Hb:4.5,Hr:2.5,months:5},
+  cone:{L:20,W:20,Hb:3,Hr:7,months:6},
+  arch:{L:40,W:24,Hb:6,Hr:6,months:10},
+  tree:{L:30,W:30,Hb:6,Hr:10,months:12},
+  free:{months:9}
+};
 /* ---------- Geometriya ---------- */
 function slope(s){
   const span=s.shape==="stad"?Math.min(s.L,s.W)/2*(1-s.ri):Math.min(s.L,s.W)/2;
@@ -1383,10 +1387,9 @@ const dimsHost=$("#dims");
 /* ---------- Segmentlar ---------- */
 $$("[data-seg]").forEach(box=>{
   const key=box.dataset.seg;
-  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;refresh(key);});
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;if(key==="shape"){const sm=SAMPLES[b.dataset.v];if(sm)Object.assign(S,sm);if(b.dataset.v==="free")S.free=FREE0();S.rk={};S.v13proj=null;syncFields();}refresh(key);});
 });
 function syncSeg(){$$("[data-seg]").forEach(box=>{$$("button",box).forEach(b=>b.setAttribute("aria-pressed",String(S[box.dataset.seg]===b.dataset.v)));});}
-$("#presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;Object.assign(S,PRESETS[b.dataset.preset]);if(b.dataset.preset==="free")S.free=FREE0();S.rk={};syncFields();refresh("preset");});
 $("#btn-reset").addEventListener("click",()=>{S=DEF();syncFields();refresh("reset");});
 
 /* ---------- Ilg'or tahlil ---------- */
@@ -2317,10 +2320,8 @@ startObs();
 setLang(LANG,true);
 })();
 
-/* v3.3: sarlavha ixchamlashuvi va tebranish */
-(function(){try{const top=document.querySelector(".top");if(!top)return;let t=0;
-window.addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;top.classList.toggle("small",window.scrollY>40);});},{passive:true});
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}window.scrollTo({top:0});}));}catch(e){}})();
+/* v13: sarlavha endi o'lchamini o'zgartirmaydi (scroll paytida titrashni yo'qotish uchun) */
+(function(){try{document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}window.scrollTo({top:0});}));}catch(e){}})();
 </script>
 <script src="qr.js"></script>
 <script src="v8.js"></script>
@@ -2328,6 +2329,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 <script src="v10b.js"></script>
 <script src="v11.js"></script>
 <script src="v12.js"></script>
+<script src="v13.js"></script>
 
 </body>
 </html>

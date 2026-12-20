@@ -133,7 +133,7 @@ class IntroView(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        pauseWeb()
+        // v13: WebView to'xtatilmaydi, sahifa intro orqasida yuklanadi (oppoq ekran yo'qoladi)
         var waitSound = false
         if (withSound) {
             try {
@@ -368,7 +368,7 @@ class IntroView(
             c.drawText("MEMBRANE CALCULATOR", w / 2f, h * 0.948f, subPaint)
         }
 
-        if (t > 7.2f && !finishing) finish(false)
+        if (t > 7.2f && !finishing && (pageReady || t > 12f)) finish(false)
         postInvalidateOnAnimation()
     }
 
@@ -404,6 +404,7 @@ class IntroView(
 
     companion object {
         private var shown = false
+        @Volatile var pageReady = false
 
         fun show(activity: Activity, withSound: Boolean = true, force: Boolean = false) {
             if (shown && !force) return

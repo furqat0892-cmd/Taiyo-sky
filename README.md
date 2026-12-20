@@ -1,4 +1,8 @@
-# Membrana hisobchisi (Android) v11.0
+# Membrana hisobchisi (Android) v13.0
+
+**v13:** futuristik Taiyo dizayni (v13.css); kirish menyusi birlashtirildi (1 tayyor loyiha, 2 shakl, 3 o'lcham); sarlavha scroll paytida titramaydi; intro tugagach oppoq ekran yo'q (sahifa intro orqasida yuklanadi, `appReady` signali).
+
+# v11
 
 **v11 o'zgarishlari (design engineer uchun):**
 - Yangi bo'lim **Detal va montaj**: yuk kombinatsiyalari (ULS/SLS), chok va qisqich (bolt oralig'i) tekshiruvi, tayanch reaksiyalari (ustun, ko'tarilish, poydevor, chekka kabel), tarang berish bosqichlari (cho'zish, domkrat kuchi), suv to'planishi (qiyalik). Hisobotga ham kiradi.

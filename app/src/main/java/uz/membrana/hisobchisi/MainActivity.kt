@@ -34,6 +34,12 @@ class MainActivity : Activity() {
     private var printWeb: WebView? = null
 
     inner class Bridge {
+        /** Sahifa tayyor bo'lganda JS chaqiradi: intro shundan keyin yopiladi. */
+        @JavascriptInterface
+        fun appReady() {
+            taiyosky.intro.IntroView.pageReady = true
+        }
+
         @JavascriptInterface
         fun saveText(name: String, mime: String, text: String): String {
             return try {
@@ -246,11 +252,16 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this)
-        web.setBackgroundColor(Color.parseColor("#F3F5F7"))
+        web.setBackgroundColor(Color.parseColor("#030814"))
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true   // kiritilgan ma'lumotlar saqlanishi uchun
         web.addJavascriptInterface(Bridge(), "AndroidApp")
-        web.webViewClient = WebViewClient()
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                // JS signal kelmasa ham, 2.5 soniyadan keyin intro yopilsin
+                view?.postDelayed({ taiyosky.intro.IntroView.pageReady = true }, 2500)
+            }
+        }
         web.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(w: WebView?, cb: ValueCallback<Array<Uri>>?, params: FileChooserParams?): Boolean {
                 fileCb?.onReceiveValue(null)
