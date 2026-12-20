@@ -98,3 +98,23 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .top .stat b{font-size:14px}
 .top .stat span{font-size:9.5px}
 .top .chk{padding:4px 10px;min-height:0;margin-top:6px}
+
+/* v13.1: tor ekran va katta shrift uchun mustahkam sarlavha */
+.top .brand{gap:8px;flex-wrap:nowrap}
+.top .brand .logo{flex:none;width:32px;height:32px}
+.top h1{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;letter-spacing:.08em}
+.top .lang{flex:none;margin-left:auto}
+.top .lang button{min-width:28px;min-height:28px;padding:0 6px;font-size:11px;letter-spacing:0}
+.top .stat{min-width:0;padding:5px 8px}
+.top .stat b{font-size:13.5px;letter-spacing:0}
+.top .stat b small{font-size:10px}
+.top .stat span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em;font-size:9px}
+@media(max-width:340px){.top .brand .logo{display:none}.top h1{letter-spacing:.04em}}
+
+/* v13.2: pastki bo'lim tugmalari sig'adi, jadvallar surilsin */
+.subnav{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;overflow:visible!important;padding:6px}
+.subnav button{min-width:0;padding:0 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tscroll>table{min-width:100%}
+.vt{font-size:12px}
+.vt th,.vt td{padding:7px 6px;vertical-align:top}

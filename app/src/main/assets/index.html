@@ -766,7 +766,6 @@ button{-webkit-tap-highlight-color:transparent}
   </details>
 </section>
 
-</main>
 
 <!-- ============ v8.1: SAQLASH ============ -->
 <section id="tab-save" hidden>
@@ -827,8 +826,9 @@ button{-webkit-tap-highlight-color:transparent}
   <h3>Ko'rinish</h3>
   <div class="seg" id="set-theme"></div>
   <h3>Ilova haqida</h3>
-  <div class="card"><p><b>Membrana hisobchisi</b> v13.0</p><p class="hint">Taxminiy konsept hisob. Yakuniy qaror uchun muhandis hisobi va ta'minotchi taklifi shart.</p></div>
+  <div class="card"><p><b>Membrana hisobchisi</b> v13.1</p><p class="hint">Taxminiy konsept hisob. Yakuniy qaror uchun muhandis hisobi va ta'minotchi ma'lumotlari shart.</p></div>
 </section>
+</main>
 
 <nav class="nav" aria-label="Bo'limlar">
   <button type="button" data-tab="proj" data-g="proj"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-proj"/></svg><span>Loyiha</span></button>
@@ -1891,7 +1891,7 @@ function bimRefresh(){if(cur==="plan2d")renderDraw();else if(cur==="sched")rende
 /* ---------- Bo'limlar ---------- */
 let cur="proj";
 const TABS=["proj","size","save","calc","adv","det","view3d","plan2d","sched","sheet","report","set","method"];
-const GROUPS={proj:[["proj","Kiritish"],["size","O'lchamlar"],["save","Saqlash"]],eng:[["calc","Kuchlanish"],["adv","Ilg'or tahlil"],["det","Detal va montaj"]],v:[["view3d","3D model"],["plan2d","Chizmalar"],["sched","Elementlar"],["sheet","Varaq"]],more:[["report","Hisobot"],["set","Sozlamalar"],["method","Usullar"]]};
+const GROUPS={proj:[["proj","Kiritish"],["size","O'lchamlar"],["save","Saqlash"]],eng:[["calc","Kuchlanish"],["adv","Ilg'or tahlil"],["det","Detal"]],v:[["view3d","3D model"],["plan2d","Chizmalar"],["sched","Elementlar"],["sheet","Varaq"]],more:[["report","Hisobot"],["set","Sozlamalar"],["method","Usullar"]]};
 const GOF={};Object.keys(GROUPS).forEach(g=>GROUPS[g].forEach(x=>{GOF[x[0]]=g;}));
 const LASTSEC={};
 function renderSub(t,g){

@@ -26,6 +26,20 @@ if(box)box.addEventListener("click",e=>{
 document.addEventListener("click",e=>{if(e.target.closest("[data-seg=shape],#lang"))setTimeout(mark,30);});
 mark();
 
+/* keng jadvallar ekranga sig'masa, kartaning o'zida surilsin (sahifa butunlay yonga ketmasin) */
+function wrapTables(){
+  document.querySelectorAll("table:not([data-w])").forEach(t=>{
+    t.dataset.w="1";
+    if(t.parentElement&&t.parentElement.classList.contains("tscroll"))return;
+    const w=document.createElement("div");w.className="tscroll";
+    t.parentNode.insertBefore(w,t);w.appendChild(t);
+  });
+}
+let q=0;
+const host=document.querySelector("main")||document.body;
+new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;wrapTables();});}).observe(host,{childList:true,subtree:true});
+wrapTables();
+
 /* ilova tayyor: ikki kadrdan keyin Kotlin'ga xabar (intro shundan keyin ochiladi) */
 function ready(){
   try{if(window.AndroidApp&&window.AndroidApp.appReady)window.AndroidApp.appReady();}catch(e){}

@@ -254,6 +254,7 @@ class MainActivity : Activity() {
         web = WebView(this)
         web.setBackgroundColor(Color.parseColor("#030814"))
         web.settings.javaScriptEnabled = true
+        web.settings.textZoom = 100             // tizim shrift kattaligi sahifa maketini buzmasin
         web.settings.domStorageEnabled = true   // kiritilgan ma'lumotlar saqlanishi uchun
         web.addJavascriptInterface(Bridge(), "AndroidApp")
         web.webViewClient = object : WebViewClient() {

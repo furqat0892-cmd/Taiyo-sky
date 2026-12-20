@@ -1,4 +1,8 @@
-# Membrana hisobchisi (Android) v13.0
+# Membrana hisobchisi (Android) v13.1
+
+**v13.1:** tillar qatori sarlavhada ustma-ust tushmaydi; WebView tizim shrift kattaligiga bog'liq emas (`textZoom=100`); Hisobot va Sozlamalar bo'limlari chetga yopishmaydi; bo'lim tugmalari sig'adi; keng jadvallar kartada suriladi.
+
+# v13.0
 
 **v13:** futuristik Taiyo dizayni (v13.css); kirish menyusi birlashtirildi (1 tayyor loyiha, 2 shakl, 3 o'lcham); sarlavha scroll paytida titramaydi; intro tugagach oppoq ekran yo'q (sahifa intro orqasida yuklanadi, `appReady` signali).
 
