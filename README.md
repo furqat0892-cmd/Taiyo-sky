@@ -1,5 +1,7 @@
 # Membrana hisobchisi (Android) v14.0
 
+**v14.1:** kutubxona kartasida reja va fasad rasmi ko'rinadi.
+
 **v14:** "Mashhur loyihalar kutubxonasi" (v14.js): Jawaharlal Nehru stadioni, Stade Vélodrome, Denver Jeppesen terminali, Haj terminali (bitta chodir). Ma'lum raqamlar va taxminlar alohida belgilanadi, ilova hisoblagan maydon e'lon qilingan maydon bilan taqqoslanadi.
 
 # v13.1

@@ -135,3 +135,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
 .tag.ok{background:rgba(62,224,160,.16);color:#6FF0BD;border:1px solid rgba(62,224,160,.4)}
 .tag.gs{background:rgba(255,194,77,.14);color:#FFD07A;border:1px solid rgba(255,194,77,.4)}
+.lib-fig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.lib-fig figure{margin:0;background:#fff;border-radius:10px;padding:4px;color:#223}
+.lib-fig svg{display:block;width:100%;height:auto;max-height:150px}
+.lib-fig figcaption{font-size:10.5px;text-align:center;color:#556;letter-spacing:.06em;text-transform:uppercase}

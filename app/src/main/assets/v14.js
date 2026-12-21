@@ -69,8 +69,10 @@ const H={
  diff:P("Farq","Difference","差"),
  stress:P("Maks. kuchlanish","Max. stress","最大応力"),
  use:P("Foydalanish","Utilization","利用率"),
+ plan:P("Reja","Plan","平面"),
+ elev:P("Fasad","Elevation","立面"),
  src:P("Manba","Source","出典"),
- warn:P("Bu kutubxona ilovani sinash uchun. Haqiqiy loyiha hisobi emas.","This library is for testing the app. It is not the real project's calculation.","このライブラリはアプリの検証用で、実プロジェクトの計算ではありません。")
+ warn:P("Bu kutubxona ilovani sinash uchun. Haqiqiy loyiha hisobi emas. Haqiqiy fotosuratlar ilovada yo'q: ular mualliflik huquqi bilan himoyalangan.","This library is for testing the app. It is not the real project's calculation. Real photos are not included because they are copyrighted.","このライブラリはアプリの検証用で、実プロジェクトの計算ではありません。実際の写真は著作権のため含まれません。")
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -95,6 +97,11 @@ function note(){
   if(x.target&&g){const d=(g-x.target)/x.target*100;
     h+='<table class="vt"><tr><td>'+esc(t(H.cmp))+'</td><td>'+MH.fmt(x.target)+' m²</td></tr><tr><td>'+esc(t(H.app))+'</td><td>'+MH.fmt(g)+' m²</td></tr><tr><td>'+esc(t(H.diff))+'</td><td>'+(d>=0?"+":"")+d.toFixed(1)+'%</td></tr></table>';}
   if(c)h+='<div class="hint">'+esc(t(H.stress))+': '+MH.fmt1(c.nmax,1)+' kN/m · '+esc(t(H.use))+': '+MH.fmt(c.eta*100)+'%</div>';
+  try{
+    const g=R.g,pv=MH.drawView("plan",g,{pal:MH.PAL_PR,cut:0}),ev=MH.drawView("elev",g,{pal:MH.PAL_PR,cut:0});
+    const sv=(v,l)=>'<figure><svg viewBox="'+v.vb.map(z=>Math.round(z*100)/100).join(" ")+'" role="img" aria-label="'+esc(l)+'">'+v.b+'</svg><figcaption>'+esc(l)+'</figcaption></figure>';
+    h+='<div class="lib-fig">'+sv(pv,t(H.plan))+sv(ev,t(H.elev))+'</div>';
+  }catch(e){}
   h+='<div class="lib-k"><span class="tag ok">'+esc(t(H.known))+'</span><ul>'+x.known.map(k=>'<li>'+esc(t(k))+'</li>').join("")+'</ul></div>';
   h+='<div class="lib-k"><span class="tag gs">'+esc(t(H.guess))+'</span><p>'+esc(t(x.guess))+'</p></div>';
   h+='<div class="hint">'+esc(t(H.src))+': '+esc(x.src)+'. '+esc(t(H.warn))+'</div>';
