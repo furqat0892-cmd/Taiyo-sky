@@ -1,4 +1,8 @@
-# Membrana hisobchisi (Android) v13.1
+# Membrana hisobchisi (Android) v14.0
+
+**v14:** "Mashhur loyihalar kutubxonasi" (v14.js): Jawaharlal Nehru stadioni, Stade Vélodrome, Denver Jeppesen terminali, Haj terminali (bitta chodir). Ma'lum raqamlar va taxminlar alohida belgilanadi, ilova hisoblagan maydon e'lon qilingan maydon bilan taqqoslanadi.
+
+# v13.1
 
 **v13.1:** tillar qatori sarlavhada ustma-ust tushmaydi; WebView tizim shrift kattaligiga bog'liq emas (`textZoom=100`); Hisobot va Sozlamalar bo'limlari chetga yopishmaydi; bo'lim tugmalari sig'adi; keng jadvallar kartada suriladi.
 
