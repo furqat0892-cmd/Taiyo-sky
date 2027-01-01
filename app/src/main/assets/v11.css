@@ -1,0 +1,79 @@
+/* ===== Membrana Muhandis: zamonaviy dizayn (indigo + firuza) ===== */
+:root{
+  --bg:#F4F6FB;--surface:#FFFFFF;--surface2:#ECEFF8;--ink:#0E1629;--muted:#56617D;--line:#E0E5F0;
+  --accent:#4338CA;--accent-ink:#FFFFFF;--good:#15803D;--warn:#A16207;--bad:#B42318;
+  --hero1:#4F46E5;--hero2:#0E7490;--sun:#0D9488;--sky1:#C9D6FB;--sky2:#EEF2FF;--ground:#D5DCEE;--grid:#BCC6E0;
+  --shadow:0 1px 2px rgba(14,22,41,.05),0 12px 28px -14px rgba(14,22,41,.2);
+  --font-display:'Space Grotesk',Inter,'Noto Sans JP',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#080C18;--surface:#111831;--surface2:#19213F;--ink:#EAF0FF;--muted:#9AA7C8;--line:#222B4F;
+  --accent:#8E96FF;--accent-ink:#0A0F26;--good:#4ADE80;--warn:#FBBF24;--bad:#FF8A80;--sun:#2DD4BF;
+  --sky1:#141C3F;--sky2:#233067;--ground:#141C3A;--grid:#2A3563;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#080C18;--surface:#111831;--surface2:#19213F;--ink:#EAF0FF;--muted:#9AA7C8;--line:#222B4F;
+  --accent:#8E96FF;--accent-ink:#0A0F26;--good:#4ADE80;--warn:#FBBF24;--bad:#FF8A80;--sun:#2DD4BF;
+  --sky1:#141C3F;--sky2:#233067;--ground:#141C3A;--grid:#2A3563;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
+
+body{background:var(--bg);font-size:15.5px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* sarlavha */
+.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none;position:sticky}
+.top .wrap{padding-block:10px 12px}
+.brand{gap:10px}
+.brand h1,.top h1{color:var(--ink);font-size:17px;letter-spacing:-.02em}
+.brand h1 small,.top small{color:var(--muted)}
+.logo{width:38px;height:38px;flex:none}
+.thm{flex:none;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.thm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.lang{background:var(--surface2);border:0;padding:3px}
+.lang button{background:transparent;color:var(--muted);border:0;min-width:30px;min-height:30px;font-size:12px}
+.lang button[aria-pressed="true"],.lang button.on{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.stats{gap:8px;margin-top:10px}
+.top .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.top .stat b,.top .stat b.pos,.top .stat b.neg{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.top .stat span{color:var(--muted);font-size:10.5px;letter-spacing:.04em}
+.chk{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:14px}
+/* sarlavhalar */
+h2{font-size:25px;letter-spacing:-.025em;font-weight:700}
+h2::before,h2::after{content:none!important;display:none!important}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-top:22px}
+.hint{color:var(--muted)}
+/* kartochka va bloklar */
+.card,.cardx,details,.kv div{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.card,.cardx{padding:16px}
+details{padding:4px 16px}
+details>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600}
+.kv div{border-radius:18px;padding:12px 14px}
+.kv div::before{display:none!important}
+.kv b{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kv span{color:var(--muted)}
+.note{border-radius:14px;border:0;border-left:4px solid var(--line);background:var(--surface2);padding:10px 14px}
+.note.warn{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.note.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+/* maydonlar */
+input[type=number],input[type=text],input[type=password],select,textarea{border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);min-height:46px}
+input:focus,select:focus,textarea:focus{outline:0!important;border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+input[type=range]{accent-color:var(--accent)}
+/* tugmalar */
+.seg button,button.plain{border-radius:14px;border:1.5px solid var(--line);background:var(--surface);min-height:46px}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--hero1) 70%,transparent);transform:none}
+.seg.presets button{background:var(--surface2);border-color:var(--line)}
+button.prim,button.plain.prim{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border:0;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--hero1) 80%,transparent)}
+button.plain.sm{min-height:36px}
+/* pastki menyu */
+.nav{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 20px),560px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);padding:6px;gap:4px;border:1px solid var(--line);border-radius:26px;background:var(--surface);box-shadow:0 20px 44px -16px rgba(8,14,40,.5)}
+.nav button{border-radius:20px;min-height:54px;color:var(--muted)}
+.nav button::before{display:none!important}
+.nav button[aria-current="page"]{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;font-weight:600}
+/* ichki menyu */
+.subnav{background:transparent;border:0;padding:2px 0 12px;gap:8px;overflow-x:auto;scrollbar-width:none}
+.subnav button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;min-height:40px;padding:0 16px;font-size:14px}
+.subnav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
+/* jadvallar */
+th{color:var(--muted);font-weight:600;font-size:12px}
+.stage{border-radius:22px;border:1px solid var(--line)}
+.bars .row i u{background:linear-gradient(90deg,var(--hero1),var(--hero2))}
+/* muhandislik versiyasida kerak bo'lmagan qismlar */
+#tab-sched details.mod:nth-of-type(3){display:none}
+.top .stat::before,.top .stat::after{display:none!important}
+.top .stat{background-image:none!important}
