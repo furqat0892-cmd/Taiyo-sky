@@ -11,8 +11,8 @@ android {
         applicationId = "uz.membrana.hisobchisi"
         minSdk = 24
         targetSdk = 34
-        versionCode = 200
-        versionName = "11.0"
+        versionCode = 201
+        versionName = "11.1"
     }
 
     buildTypes {

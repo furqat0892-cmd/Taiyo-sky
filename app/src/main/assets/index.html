@@ -420,6 +420,7 @@ button{-webkit-tap-highlight-color:transparent}
 <section id="tab-proj">
   <h2>Loyiha</h2>
   <div class="hint">Tayyor namunadan boshlang yoki o'zingizning o'lchamlaringizni kiriting.</div>
+  <div hidden id="presets-off">
   <h3>Shakl namunalari</h3>
   <div class="hint">Faqat shaklni qo'yadi, joy va material o'zgarmaydi.</div>
   <div class="seg presets" id="presets">
@@ -438,6 +439,8 @@ button{-webkit-tap-highlight-color:transparent}
     <button type="button" data-p2="sa_stad"><b class="flg" aria-hidden="true">🇸🇦</b><span>Saudiya: stadion</span></button>
     <button type="button" data-p2="jp_arch"><b class="flg" aria-hidden="true">🇯🇵</b><span>Yaponiya: sport zali</span></button>
     <button type="button" data-p2="uz_hypar"><b class="flg" aria-hidden="true">🇺🇿</b><span>O'zbekiston: pavilyon</span></button>
+  </div>
+
   </div>
 
   <h3>Konstruksiya shakli</h3>
@@ -761,7 +764,12 @@ button{-webkit-tap-highlight-color:transparent}
     <div id="ad-et-rows"></div>
     <div class="kv" id="ad-et-kv"></div>
     <div id="ad-et-notes"></div>
+  
   </details>
+  <details class="mod" open><summary>Tayanch reaksiyalari va ankerlar</summary>
+    <div class="kv" id="ad-rx-kv"></div>
+    <div id="ad-rx-notes"></div>
+</details>
 
   <details class="mod">
     <summary><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cut"/></svg>6. Kesish ro'yxati va rulon joylashtirish</summary>
@@ -1708,6 +1716,13 @@ function advanced(){
   order.forEach(l=>{let ok=false;for(let i=0;i<rolls.length;i++){if(rolls[i]+l<=T.rollL){rolls[i]+=l;ok=true;break;}}if(!ok)rolls.push(l);});
   const tot=strips.reduce((p,s)=>p+s.cut,0),maxL=Math.max(...strips.map(s=>s.cut));
   r.ct={uw,Ws,M,sw,strips,rollsN:rolls.length*T.layers,rollL:T.rollL,tot:tot,maxL:maxL,waste:rolls.length?1-tot/(rolls.length*T.rollL):0,tooLong:maxL>T.rollL,seam:(M-1)*Math.max(S.L,S.W)};
+  /* tayanch reaksiyalari */
+  {const posts=g.sup.filter(x=>x.k!=="main"),nSup=Math.max(1,g.sup.length),trA=R.gross/nSup;
+   const Fdn=Math.max(1.35*G+1.5*ch.Sn+0.9*ch.Wd,1.35*G+1.5*ch.Wd+0.75*ch.Sn)*trA;
+   const Fup=Math.max(0,1.5*Wu-1.0*G)*trA;
+   const cornerT=ch.global.nmax*Rc*Math.SQRT2;
+   const gam=24,ballast=1.5*Fup/gam;
+   r.rx={nSup,trA,Fdn,Fup,cornerT,ballast,mastN:r.ms.N};}
   return r;
 }
 function renderAdv(){
@@ -1777,6 +1792,15 @@ function renderAdv(){
     ["Shamol bazaviy kuchi",fmt(sq.Vw)+" kN"],
     ["Hal qiluvchi yuk",gov?"Seysmik":"Shamol"]
   ]);
+  {const x=r.rx;
+   kv($("#ad-rx-kv"),[
+    ["Tayanchlar soni",String(x.nSup)+" ta"],
+    ["Har bir tayanchga yuk maydoni",fmt1(x.trA,1)+" m²"],
+    ["Pastga reaksiya (hisobiy, ULS)",fmt1(x.Fdn,1)+" kN"],
+    ["Tortib olish kuchi (shamol so'rishi, ULS)",fmt1(x.Fup,1)+" kN"],
+    ["Burchak ankeriga kabel kuchi (taxminiy)",fmt1(x.cornerT,0)+" kN"],
+    ["Bir ankerga kerakli beton (1,5 zaxira, 24 kN/m³)",fmt1(x.ballast,1)+" m³"]]);
+   $("#ad-rx-notes").innerHTML=noteH("","Reaksiyalar yuk maydoni usulida taxminiy hisoblangan. Yakuniy poydevor va anker hisobi geotexnik ma'lumot va to'liq sonli modeldan olinadi.");}
   $("#ad-sq-notes").innerHTML=noteH("","Membrana yengil bo'lgani uchun odatda shamol hal qiluvchi bo'ladi. Og'ir poydevor, tribuna yoki xizmat yuklari bo'lsa, seysmik tekshiruv alohida bajariladi.");
   const fr=[];
   fr.push(S.mtype==="PVC"?"PVC/PVDF: yonish sinfi sertifikat bilan tasdiqlanishi shart (EN 13501-1, NFPA 701 yoki Yaponiyadagi vazirlik sertifikati).":S.mtype==="PTFE"?"PTFE (shisha tola): odatda yonmaydigan yoki o'z-o'zidan o'chadigan sinfda, lekin sertifikat talab qilinadi.":"ETFE: o'z-o'zidan o'chadi va tomchilab oqadi. Tutun chiqarish tizimi va yostiqning erishi hisobga olinadi.");
