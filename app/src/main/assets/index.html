@@ -449,7 +449,6 @@ button{-webkit-tap-highlight-color:transparent}
     <button type="button" data-v="cone"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-cone"/></svg><span>Chodir (konus)</span></button>
     <button type="button" data-v="arch"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-arch"/></svg><span>Arka tom</span></button>
     <button type="button" data-v="umb"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-umb"/></svg><span>Teskari soyabon</span></button>
-    <button type="button" data-v="tree"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-umb"/></svg><span>Daraxt-barg</span></button>
     <button type="button" data-v="stad"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-stad"/></svg><span>Stadion halqasi</span></button>
     <button type="button" data-v="free"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#s-free"/></svg><span>Erkin shakl</span></button>
   </div>
@@ -910,6 +909,8 @@ button{-webkit-tap-highlight-color:transparent}
   <h3>Eksport</h3>
   <p class="hint">Android ilovada fayl Yuklashlar papkasiga saqlanadi. Brauzerda matn nusxalanadi. OBJ faylni 3ds Max, Rhino yoki Blender ochadi.</p>
   <div class="vrow"><button type="button" class="plain" id="btn-obj">3D to'rni saqlash (OBJ)</button><button type="button" class="plain" id="btn-csv">Kesish ro'yxati (CSV)</button></div>
+  <div class="vrow"><button type="button" class="plain" id="btn-rhino">Rhino skripti (.py)</button><button type="button" class="plain" id="btn-gh">Tugunlar (CSV, Grasshopper)</button></div>
+  <div class="hint">Rhino: Tools → PythonScript → Run. Skript membrana to'ri, ustunlar va chekka kabelni yaratadi. Shundan keyin Kangaroo bilan aniq shakl topish mumkin.</div>
   <div class="note" id="exp-note" hidden></div>
   <div class="foot">
     <button type="button" class="plain prim" id="btn-copy">Natijani nusxalash</button>
@@ -1168,7 +1169,7 @@ const LS="membrana-hisobchisi-v1";
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);
   const b=DEF(),ty=b.types;
   for(const k in ty){ty[k]=Object.assign(ty[k],(o.types||{})[k]||{});}
-  S=Object.assign(b,o,{price:Object.assign(b.price,o.price||{}),types:ty,rk:o.rk||{},adv:Object.assign(b.adv,o.adv||{})});
+  S=Object.assign(b,o,{price:Object.assign(b.price,o.price||{}),types:ty,rk:o.rk||{},adv:Object.assign(b.adv,o.adv||{})});if(S.shape==="tree")S.shape="hypar";
   if(S.pv!==5){const d0=DEF();for(const k in d0.types){S.types[k].price=d0.types[k].price;}S.pv=5;}}}catch(e){S=DEF();}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 
@@ -1725,6 +1726,9 @@ function drRun(F,p0,ea,down,up){
   const k=[F.n,F.area.toFixed(2),p0,ea,down.toFixed(4),up.toFixed(4)].join("|");
   if(DRC.k===k)return DRC.v;
   const M=formUniform(F,p0,20),r=analyse(M,p0,ea,down,up);
+  let ar=0;M.tris.forEach(t=>{const a=M.P[t[0]],b=M.P[t[1]],c=M.P[t[2]],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    ar+=0.5*Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]);});
+  r.area=ar;
   DRC={k,v:r};return r;}
 function advanced(){
   const a=S.adv,T=R.T,g=R.g,ch=R.chk,r={};
@@ -1849,6 +1853,7 @@ function renderAdv(){
   ]);
   if(r.dr){const D=r.dr,sp=Math.min(S.L,S.W),rt=v=>"L/"+fmt(sp/Math.max(v,1e-6));
    kv($("#ad-dr-kv"),[
+    ["Bir xil kuchlanishli sirt maydoni",fmt(D.area)+" m² ("+(D.area>=R.net?"+":"−")+fmt1(Math.abs(D.area/R.net-1)*100,1)+"% taxminiy hisobdan)"],
     ["Muvozanat tekshiruvi (yuksiz siljish)",fmt1(D.pre.dmax*1000,1)+" mm"],
     ["Pastga yuk ("+fmt1(D.qkD,2)+" kN/m²): maks. siljish",fmt(D.down.dmax*1000)+" mm ("+rt(D.down.dmax)+")"],
     ["Yuqoriga yuk ("+fmt1(D.qkU,2)+" kN/m²): maks. siljish",fmt(D.up.dmax*1000)+" mm ("+rt(D.up.dmax)+")"]]);
@@ -2236,7 +2241,7 @@ function saveVars(a){try{localStorage.setItem(LSV,JSON.stringify(a));}catch(e){}
 function applyState(o){
   const b=DEF(),ty=b.types;
   for(const k in ty){ty[k]=Object.assign(ty[k],(o.types||{})[k]||{});}
-  S=Object.assign(b,o,{price:Object.assign(b.price,o.price||{}),types:ty,rk:o.rk||{},adv:Object.assign(b.adv,o.adv||{})});
+  S=Object.assign(b,o,{price:Object.assign(b.price,o.price||{}),types:ty,rk:o.rk||{},adv:Object.assign(b.adv,o.adv||{})});if(S.shape==="tree")S.shape="hypar";
   syncFields();refresh("var");
 }
 function renderVars(){
@@ -2324,6 +2329,38 @@ function objText(){
   return L.join("\n")+"\n";
 }
 $("#btn-obj").addEventListener("click",()=>exportFile("membrane-"+S.shape+".obj","application/octet-stream",objText()));
+function rhinoPy(){
+  const g=R.g,p=g.pos,ix=g.idx,T=R.T,ch=R.chk,f=v=>v.toFixed(3);
+  const Lh=[];
+  Lh.push("# -*- coding: utf-8 -*-");
+  Lh.push("# Membrana Muhandis -> Rhino. Rhino'da: Tools > PythonScript > Run. Birlik: metr. Z yuqoriga.");
+  Lh.push("# Loyiha: "+S.shape+", "+S.L+" x "+S.W+" m, material "+T.name+", oldindan tarang "+T.p0+" kN/m");
+  Lh.push("# Hisobiy yuk (kN/m2): pastga "+ch.Sn.toFixed(2)+" qor, shamol so'rishi "+ch.Wu.toFixed(2)+". Bu taxminiy shakl: Kangaroo bilan haqiqiy muvozanatga keltiring.");
+  Lh.push("import rhinoscriptsyntax as rs");
+  Lh.push("V=[");
+  for(let i=0;i<p.length;i+=3)Lh.push("(%s,%s,%s),".replace("%s",f(p[i])).replace("%s",f(-p[i+2])).replace("%s",f(p[i+1])));
+  Lh.push("]");
+  Lh.push("F=[");
+  for(let t=0;t<ix.length;t+=3)Lh.push("(%d,%d,%d,%d),".replace("%d",ix[t]).replace("%d",ix[t+1]).replace("%d",ix[t+2]).replace("%d",ix[t+2]));
+  Lh.push("]");
+  Lh.push("rs.AddLayer('Membrana',(200,200,220));rs.AddLayer('Ustunlar',(120,120,120));rs.AddLayer('Chekka kabel',(200,60,60))");
+  Lh.push("m=rs.AddMesh(V,F);rs.ObjectLayer(m,'Membrana');rs.ObjectName(m,'membrane')");
+  Lh.push("# Ustunlar (asos nuqtasi, tepa nuqtasi)");
+  g.sup.forEach(s2=>{Lh.push("c=rs.AddLine(("+f(s2.x)+","+f(-s2.z)+",0),("+f(s2.x)+","+f(-s2.z)+","+f(s2.top)+"));rs.ObjectLayer(c,'Ustunlar')");});
+  Lh.push("# Chekka kabellar (to'r chekkasi bo'yicha)");
+  g.loops.forEach(lp=>{const pts=lp.map(k=>"("+f(p[k*3])+","+f(-p[k*3+2])+","+f(p[k*3+1])+")").join(",");Lh.push("c=rs.AddPolyline(["+pts+","+"("+f(p[lp[0]*3])+","+f(-p[lp[0]*3+2])+","+f(p[lp[0]*3+1])+")]);rs.ObjectLayer(c,'Chekka kabel')");});
+  Lh.push("rs.ZoomExtents()");
+  return Lh.join("\n")+"\n";
+}
+function gridCsv(){
+  const g=R.g,p=g.pos,edge=new Set();g.loops.forEach(lp=>lp.forEach(k=>edge.add(k)));
+  const L=["id,x,y,z,chekka"];
+  for(let i=0;i<p.length/3;i++)L.push([i,p[i*3].toFixed(3),(-p[i*3+2]).toFixed(3),p[i*3+1].toFixed(3),edge.has(i)?1:0].join(","));
+  return L.join("\n")+"\n";
+}
+$("#btn-rhino").addEventListener("click",()=>exportFile("membrana-rhino-"+S.shape+".py","text/x-python",rhinoPy()));
+$("#btn-gh").addEventListener("click",()=>exportFile("membrana-tugunlar-"+S.shape+".csv","text/csv",gridCsv()));
+
 $("#btn-csv").addEventListener("click",()=>{
   const A=advanced();
   const t="№;"+tr("Eni, sm")+";"+tr("Tarang uzunlik, m")+";"+tr("Kesish uzunligi, m")+"\n"+A.ct.strips.map(s=>[s.k,Math.round(s.w*100),s.len.toFixed(2),s.cut.toFixed(2)].join(";")).join("\n")+"\n";
